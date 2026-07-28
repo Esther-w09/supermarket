@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>图片验证</title>
+    <style>
+        div{
+            margin-top: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <canvas id="canvas" width="150" height="45"></canvas>
+        <br><hr>
+        请输入验证码：<input type="text" name="pass" id="pass">
+        <input type="button" value="提交" id="button">
+    </div>
+    <script>
+        let canvas = document.getElementById("canvas");
+        let context = canvas.getContext("2d");
+        let button = document.getElementById("button");
+        let input = document.getElementById("pass");
+        draw();
+        canvas.onclick = function(){
+            context.clearRect(0,0,150,45);
+            draw();
+        }
+        function getColor(){
+            let r = Math.floor(Math.random() * 256);
+            let g = Math.floor(Math.random() * 256);
+            let b = Math.floor(Math.random() * 256);
+            return "rgb(" + r + "," + g + "," + b +")";
+        }
+        function draw(){
+            context.strokeRect(0,0,150,45);
+            var aCode = ["0","1","2","3","4","5","6","7","8","9","a","b","c","d","e","f"];
+            var arr = [];
+            var num;
+            for (var i = 0; i < 4; i++) {
+                var x = 25 + i * 28;
+                var y = 25 + 10 * Math.random();
+                var index = Math.floor(Math.random() * aCode.length);
+                var txt = aCode[index];
+                context.font = "bold 24px 微软雅黑";
+                context.fillStyle=getColor();
+                context.save();
+                context.translate(x,y);
+                var deg=(Math.random()-0.5)*0.8;
+                context.rotate(deg);
+                context.fillText(txt, 0, 0);
+                context.restore();
+                arr[i] = txt;
+            }
+            num = arr.join('');
+            for (var i = 0; i < 6; i++) {
+                context.beginPath();
+                context.moveTo(Math.random() * 150, Math.random() * 45);
+                context.lineTo(Math.random() * 150, Math.random() * 45);
+                context.strokeStyle=getColor();
+                context.stroke();
+            }
+            for (var i = 0; i < 30; i++) {
+                context.beginPath();
+                var x = Math.random() * 150;
+                var y = Math.random() * 45;
+                context.moveTo(x, y);
+                context.lineTo(x + 1, y + 1);
+                context.strokeStyle=getColor();
+                context.stroke();
+            }
+            button.onclick = function () {
+                var text = input.value;
+                if (text === num) {
+                    alert('验证通过');
+                    draw();
+                    input.value = '';
+                } else {
+                    alert('验证失败');
+                    draw();
+                    input.value = '';
+                }
+            };
+        }
+    </script>
+</body>
+</html>

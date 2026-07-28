@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>忘记密码 - 生活超市管理系统</title>
+</head>
+<body>
+    <h2 style="text-align: center; margin-top: 80px;">忘记密码</h2>
+    <form method="post" action="forget.php" style="width: 300px; margin: 30px auto;">
+        <p>
+            <label>用户名：</label>
+            <input type="text" name="username">
+        </p>
+        <p>
+            <label>邮箱：</label>
+            <input type="email" name="email">
+        </p>
+        <p>
+            <label>验证码：</label>
+            <input type="text" name="captcha" style="width: 80px;">
+            <img src="/captcha/captcha.php" onclick="this.src='captcha.php?'+Math.random()" style="cursor: pointer; vertical-align: middle;">
+        </p>
+        <p>
+            <input type="submit" value="找回密码">
+            <a href="/enter/login.html">返回登录</a>
+        </p>
+    </form>
+</body>
+</html>

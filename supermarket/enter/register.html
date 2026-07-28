@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>用户注册 - 生活超市管理系统</title>
+</head>
+<body>
+    <h2 style="text-align: center; margin-top: 80px;">用户注册</h2>
+    <form method="post" action="register.php" style="width: 300px; margin: 30px auto;">
+        <p>
+            <label>用户名：</label>
+            <input type="text" name="username" required>
+        </p>
+        <p>
+            <label>密码：</label>
+            <input type="password" name="password" required>
+        </p>
+        <p>
+            <label>确认密码：</label>
+            <input type="password" name="confirm_password" required>
+        </p>
+        <p>
+            <label>邮箱：</label>
+            <input type="email" name="email" required>
+        </p>
+        <p>
+            <label>验证码：</label>
+            <input type="text" name="captcha" style="width: 80px;" required>
+            <img src="captcha.php" onclick="this.src='captcha.php?'+Math.random()" style="cursor: pointer; vertical-align: middle;">
+        </p>
+        <p>
+            <input type="submit" value="注册">
+            <a href="enter/login.php">已有账号？立即登录</a>
+        </p>
+    </form>
+</body>
+</html>

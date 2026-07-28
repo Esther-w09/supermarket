@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生活超市管理系统 - 控制台</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>🏪 生活超市管理系统</h1>
+            <div class="user-info">
+                <span id="welcomeUser">欢迎，管理员</span>
+                <button id="logoutBtn" class="logout-btn">退出登录</button>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>今日销售额</h3>
+                    <div class="value">¥8,542</div>
+                    <div class="change up">↑ 12.5% 较昨日</div>
+                </div>
+                <div class="stat-card">
+                    <h3>今日订单</h3>
+                    <div class="value">156</div>
+                    <div class="change up">↑ 8.3% 较昨日</div>
+                </div>
+                <div class="stat-card">
+                    <h3>商品库存</h3>
+                    <div class="value">1,248</div>
+                    <div class="change down">↓ 3.2% 较昨日</div>
+                </div>
+                <div class="stat-card">
+                    <h3>会员数量</h3>
+                    <div class="value">3,856</div>
+                    <div class="change up">↑ 5.1% 本月</div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <h2>快捷功能</h2>
+                <div class="actions-grid">
+                    <div class="action-btn">
+                        <div class="icon">📦</div>
+                        <div class="label">商品管理</div>
+                    </div>
+                    <div class="action-btn">
+                        <div class="icon">🧾</div>
+                        <div class="label">订单查询</div>
+                    </div>
+                    <div class="action-btn">
+                        <div class="icon">👥</div>
+                        <div class="label">会员管理</div>
+                    </div>
+                    <div class="action-btn">
+                        <div class="icon">📊</div>
+                        <div class="label">数据报表</div>
+                    </div>
+                    <div class="action-btn">
+                        <div class="icon">💰</div>
+                        <div class="label">收银结算</div>
+                    </div>
+                    <div class="action-btn">
+                        <div class="icon">⚙️</div>
+                        <div class="label">系统设置</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+            const username = sessionStorage.getItem('username');
+
+            if (!isLoggedIn || isLoggedIn !== 'true') {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            if (username) {
+                document.getElementById('welcomeUser').textContent = '欢迎，' + username;
+            }
+
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                sessionStorage.removeItem('isLoggedIn');
+                sessionStorage.removeItem('username');
+                window.location.href = 'login.html';
+            });
+        });
+    </script>
+</body>
+</html>
